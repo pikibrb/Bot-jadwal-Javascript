@@ -1,0 +1,71 @@
+# Discord Bot Documentation
+
+## Features
+
+### General Commands
+- **!ping**: Check bot latency.
+- **!shutdown**: Shut down the bot (owner only).
+- **!debug**: Debugging information (current time, target user, etc.).
+
+### Task Management
+- **!tambahtugas <judul> | <deskripsi> | <deadline YYYY-MM-DD HH:MM>**: Add a new task.
+- **!lihattugas**: View all tasks.
+- **!selesai <id>**: Mark a task as completed.
+- **!hapustugas <id1> <id2> ...**: Delete tasks by ID.
+
+### Schedule Management
+- **!lihatjadwal**: View schedule interactively by selecting a day.
+- **!lihatjadwalall**: View all schedules from Monday to Saturday.
+- **!tambahjadwal <hari> <mata kuliah> <dosen> <jam mulai> <jam selesai>**: Add a new schedule.
+- **!editjadwal <id> <mata kuliah> <dosen> <jam_mulai> <jam_selesai>**: Edit a schedule by ID.
+- **!resetschedule**: Delete all schedules.
+
+### File Management
+- **!lihatfile**: Display all saved files and their categories.
+- **!download <kategori> <nama_file>**: Download a file from a specific category.
+- **!openfolder [kategori]**: Show the folder path and the latest file in the category.
+- **!cari <nama_file>**: Search for a file by name.
+- **!hapusfile <nama_file>**: Delete a file by name.
+
+### Reminder System
+- **Daily Reminder**: Sends a DM reminder for the next day's schedule at 19:00.
+- **3-Hour Reminder**: Sends a DM reminder every 3 hours for pending tasks.
+
+### Interactive Features
+- Dropdown menus for selecting schedules.
+- Confirmation prompts for critical actions (e.g., deleting files or schedules).
+
+## Setup
+1. Clone the repository.
+2. Install dependencies: `npm install`.
+3. Install the required libraries:
+   ```bash
+   npm install discord.js mysql2 dotenv node-schedule axios
+   ```
+4. Create a `.env` file with the following variables:
+   ```env
+   DISCORD_TOKEN=your_discord_bot_token
+   DB_HOST=your_database_host
+   DB_USER=your_database_user
+   DB_PASS=your_database_password
+   DB_NAME=your_database_name
+   MY_CHANNEL_ID=your_discord_channel_id
+   MY_DISCORD_ID=your_discord_user_id
+   ```
+5. Run the bot: `node app.js`.
+
+## Dependencies
+- `discord.js`
+- `mysql2`
+- `dotenv`
+- `node-schedule`
+- `axios`
+
+## Folder Structure
+- **downloads/**: Directory for saving downloaded files.
+- **app.js**: Main bot logic.
+- **readme**: Documentation file.
+
+## Notes
+- Ensure the bot has the necessary permissions to read/write messages and manage files in the designated channel.
+- The database must be pre-configured with the required tables for tasks and schedules.
